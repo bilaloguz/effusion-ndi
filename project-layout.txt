@@ -1,0 +1,96 @@
+# Effusion NDI — Project Layout
+
+This file lists the project layout under the `effusion-ndi` repository root in Markdown-style tree format. The `cpp_engine/build` folder is intentionally skipped.
+
+```
+effusion-ndi/
+├── .gitignore
+├── config.json
+├── effusion.log
+├── project-layout.txt
+├── requirements.txt
+├── run.sh
+├── cpp_engine/
+│   ├── CMakeLists.txt
+│   ├── Install_NDI_SDK_v6_Linux.tar.gz
+│   ├── setup_ndi.sh
+│   ├── build/                # (contents skipped)
+│   ├── include/
+│   │   ├── encoder/
+│   │   │   └── FFmpegWriter.h
+│   │   ├── ipc/
+│   │   │   └── CommandListener.h
+│   │   ├── manager/
+│   │   │   └── EngineManager.h
+│   │   ├── ndi/
+│   │   │   └── NDIReader.h
+│   │   ├── session/
+│   │   │   └── RecordingSession.h
+│   │   └── utils/
+│   │       ├── Base64.h
+│   │       ├── ConfigLoader.h
+│   │       ├── Logger.h
+│   │       └── SnapshotEncoder.h
+│   ├── src/
+│   │   ├── main.cpp
+│   │   ├── encoder/
+│   │   │   └── FFmpegWriter.cpp
+│   │   ├── ipc/
+│   │   │   └── CommandListener.cpp
+│   │   ├── manager/
+│   │   │   └── EngineManager.cpp
+│   │   ├── ndi/
+│   │   │   └── NDIReader.cpp
+│   │   ├── session/
+│   │   │   └── RecordingSession.cpp
+│   │   └── utils/
+│   │       ├── ConfigLoader.cpp
+│   │       ├── Logger.cpp
+│   │       └── SnapshotEncoder.cpp
+│   └── vendor/
+│       └── ndi_sdk/
+│           ├── include/
+│           │   ├── Processing.NDI.compat.h
+│           │   ├── Processing.NDI.deprecated.h
+│           │   ├── Processing.NDI.DynamicLoad.h
+│           │   ├── Processing.NDI.Find.h
+│           │   ├── Processing.NDI.FrameSync.h
+│           │   ├── Processing.NDI.Lib.cplusplus.h
+│           │   ├── Processing.NDI.Lib.h
+│           │   ├── Processing.NDI.Recv.ex.h
+│           │   ├── Processing.NDI.Recv.h
+│           │   ├── Processing.NDI.RecvAdvertiser.h
+│           │   ├── Processing.NDI.RecvListener.h
+│           │   ├── Processing.NDI.Routing.h
+│           │   ├── Processing.NDI.Send.h
+│           │   ├── Processing.NDI.structs.h
+│           │   └── Processing.NDI.utilities.h
+│           └── lib/
+│               ├── aarch64-rpi4-linux-gnueabi/
+│               ├── arm-rpi1-linux-gnueabihf/
+│               ├── arm-rpi2-linux-gnueabihf/
+│               ├── arm-rpi3-linux-gnueabihf/
+│               └── ... (other architecture libs)
+├── recordings/
+├── web_ui/
+│   ├── __pycache__/
+│   ├── ipc_client.py
+│   ├── main.py
+│   ├── routers/
+│   │   ├── __init__.py
+│   │   └── api.py
+│   ├── static/
+│   │   ├── css/
+│   │   └── js/
+│   │       ├── ingest.js
+│   │       └── multiviewer.js
+│   └── templates/
+│       ├── base.html
+│       ├── ingest.html
+│       └── multiviewer.html
+```
+
+Notes:
+- The `cpp_engine/build` directory is intentionally omitted (skipped), per request.
+- The `vendor/ndi_sdk/lib` folder contains prebuilt libraries for multiple architectures; only folder names are shown here.
+- This snapshot was generated from the repository tree visible in the workspace at the time of generation.

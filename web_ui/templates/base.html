@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}effusion NDI{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Dark Theme Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+        
+        /* Glassmorphism Utility */
+        .glass-panel { background: rgba(31, 41, 55, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(75, 85, 99, 0.4); }
+    </style>
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans">
+
+    <nav class="bg-gray-900 border-b border-gray-800 shadow-lg z-50 sticky top-0">
+        <div class="container mx-auto px-6 h-16 flex justify-between items-center">
+            
+            <a href="/" class="flex items-center space-x-3 group">
+                <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-lg flex items-center justify-center shadow-lg group-hover:shadow-blue-500/50 transition">
+                    <span class="font-bold text-white text-lg">E</span>
+                </div>
+                <span class="text-xl font-bold tracking-wider text-gray-100 group-hover:text-white transition">EFFUSION</span>
+            </a>
+
+            <div class="flex items-center space-x-4">
+                <div id="global-status" class="px-3 py-1 bg-gray-800 border border-gray-700 rounded text-xs font-bold flex items-center gap-2 text-gray-500 transition-colors duration-300">
+                    <span class="w-2 h-2 rounded-full bg-gray-500"></span>
+                    CONNECTING...
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow container mx-auto px-6 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-gray-800 bg-gray-900 mt-auto">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center text-xs text-gray-600">
+            <div>effusion </div>
+            <div class="font-mono">v0.1</div>
+        </div>
+    </footer>
+
+    <script>
+        // Poll API Health every 5 seconds to update the top-right badge
+        async function checkGlobalHealth() {
+            const badge = document.getElementById('global-status');
+            const dot = badge.querySelector('span');
+            try {
+                const res = await fetch('/api/health');
+                if (res.ok) {
+                    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.6)]"></span> ONLINE';
+                    badge.className = "px-3 py-1 bg-green-900/20 text-green-400 border border-green-800/50 rounded text-xs font-bold flex items-center gap-2";
+                } else {
+                    throw new Error();
+                }
+            } catch {
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> OFFLINE';
+                badge.className = "px-3 py-1 bg-red-900/20 text-red-400 border border-red-800/50 rounded text-xs font-bold flex items-center gap-2";
+            }
+        }
+        setInterval(checkGlobalHealth, 5000);
+        checkGlobalHealth(); // Initial check
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

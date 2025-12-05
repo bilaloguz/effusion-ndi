@@ -1,0 +1,51 @@
+{
+    "source_name_pattern": "",
+    "output_filename": "recordings/capture.mov",
+
+    "codecs": {
+        "video": "libx264",
+        "audio": "aac",
+        "container": "mp4",
+        "pixel_format": "yuv420p" 
+    },
+
+    "video_core": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "bitrate": 8000000
+    },
+
+    "encoder_options": {
+        "preset": "ultrafast",
+        "profile": "high",
+        "crf": "23",         
+        "tune": "zerolatency"  
+    },
+    
+    "muxer_options": {
+        "movflags": "faststart"
+    },
+
+    "audio": {
+        "bitrate": 192000,
+        "sample_rate": 48000,
+        "channels": 2
+    },
+
+    "proxy": {
+        "enabled": false,
+        "filename_suffix": "_proxy.m3u8",
+        "width": 640,
+        "height": 360,
+        "fps": 30,
+        "bitrate": 800000,
+        "gop_size": 30,
+        "hls_time": 1, 
+        "hls_list_size": 3
+    },
+
+    "app": {
+        "duration_sec": 15
+    }
+}
